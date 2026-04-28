@@ -53,20 +53,6 @@
     .body {
       padding: 22px 24px 24px;
     }
-    button {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, #233754, #1a2940);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 12px 18px;
-      font: inherit;
-      cursor: pointer;
-    }
-    button:hover {
-      border-color: #4e74aa;
-      transform: translateY(-1px);
-    }
     pre {
       margin: 18px 0 0;
       min-height: 320px;
@@ -88,13 +74,12 @@
       <header>
         <h1>Clipboard Read Probe</h1>
         <p>
-          Open this page inside Cursor's built-in browser and click <code>Run probe</code>.
-          The page reports secure-context state, permission state, Clipboard API presence,
-          and the result of <code>navigator.clipboard.readText()</code>.
+          Open this page inside Cursor's built-in browser.
+          Secure-context state, permission state, and <code>navigator.clipboard.readText()</code>
+          output are captured automatically on page load.
         </p>
       </header>
       <div class="body">
-        <button id="go">Run probe</button>
         <pre id="out"></pre>
       </div>
     </section>
@@ -134,7 +119,7 @@
       }
     }
 
-    document.getElementById("go").addEventListener("click", probe);
+    probe();
   </script>
 </body>
 </html>
